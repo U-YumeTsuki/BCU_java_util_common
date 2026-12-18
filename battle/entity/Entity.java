@@ -3280,7 +3280,7 @@ public abstract class Entity extends AbEntity implements Comparable<Entity> {
 	}
 
 	private void updateBurrow() {
-		if (kbTime == 0 && touch && status.burs[0] < proc.BURROW.count && proc.BURROW.conditions.check(true, CommonStatic.rootMap(new String[]{"unit"},this))) {
+		if (kbTime == 0 && touch && (proc.BURROW.count == -1 || status.burs[0] < proc.BURROW.count) && proc.BURROW.conditions.check(true, CommonStatic.rootMap(new String[]{"unit"},this))) {
 			float bpos = basis.getBase(getDire()).pos;
 			boolean ntbs = (bpos - pos) * getDire() > data.touchBase();
 			if (ntbs) {
